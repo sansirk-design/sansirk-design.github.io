@@ -1012,6 +1012,76 @@ span.in-fixed{color:#9890a8}
   .in-playtest{padding:22px 34px;font-size:26px}
   .in-swatches i{height:80px}
 }
+
+/* ---------- Un-Filmed: realistic films rendered entirely in code ----------
+   Dark full-bleed band. Desktop: silent teaser loops; hover grows the card and shows the still + play button.
+   Touch: still + play button only. Play = the film runs inline in the card with native controls. */
+.uf{position:relative;background:#0b0b0c;color:#ece9e4;padding:clamp(88px,9vw,132px) 0 clamp(72px,8vw,112px);overflow:hidden;isolation:isolate}
+.uf::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;
+  background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+.uf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.uf-k{margin:0 0 16px;color:#ff5b22;letter-spacing:.12em;text-transform:uppercase}
+.uf-head h2{margin:0;font:600 clamp(44px,7vw,96px)/.9 "Instrument Sans";letter-spacing:-.045em;color:#fff}
+.uf-head h2 .serif{color:var(--accent);letter-spacing:-.01em}
+.uf-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:430px}
+.uf-lede{margin:0;color:#a7a29a;font-size:16px}
+.uf-lede b{color:#ece9e4;font-weight:500}
+.uf-xl{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#ece9e4;
+  text-decoration:none;font:500 13px "Instrument Sans";transition:background .25s,border-color .25s,color .25s}
+.uf-xl svg{width:14px;height:14px}
+.uf-xl:hover{background:#fff;color:#111;border-color:#fff}
+.uf-vf{position:relative;display:block;width:min(1280px,calc(100vw - 40px));margin:clamp(40px,5vw,64px) auto 0;aspect-ratio:16/9;
+  background:#000;border-radius:clamp(14px,1.6vw,22px);overflow:hidden;color:#fff;
+  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);transition:transform .7s var(--out),box-shadow .7s var(--out)}
+.uf-vf video,.uf-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.uf-thumb{opacity:0;transition:opacity .45s var(--out);pointer-events:none}
+.uf-vf:not(.playing)::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+.uf-play{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;margin:0;padding:0;background:transparent;cursor:pointer;
+  display:grid;place-items:center;font:600 15px "Instrument Sans";color:#111;-webkit-tap-highlight-color:transparent}
+.uf-pl{display:flex;align-items:center;gap:12px;padding:14px 22px 14px 16px;border-radius:999px;background:rgba(255,255,255,.94);
+  box-shadow:0 10px 40px rgba(0,0,0,.4);opacity:0;transform:scale(.9);transition:opacity .35s var(--out),transform .5s var(--spring)}
+.uf-pl i{width:34px;height:34px;border-radius:50%;background:#111;display:grid;place-items:center;flex:none}
+.uf-pl i::before{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+@media (hover:hover){
+  .uf-vf:not(.playing):hover{transform:scale(1.025);box-shadow:0 50px 140px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
+  .uf-vf:not(.playing):hover .uf-thumb{opacity:1}
+  .uf-vf:hover .uf-pl,.uf-play:focus-visible .uf-pl{opacity:1;transform:none}
+}
+@media (hover:none){.uf-thumb{opacity:1}.uf-pl{opacity:1;transform:scale(.9)}}
+.uf-vf.playing .uf-thumb{opacity:0!important}
+.uf-vf.playing .uf-play{display:none}
+.uf-cap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:22px}
+.uf-title .mono{color:#ff5b22;letter-spacing:.12em}
+.uf-title b{display:block;font:600 clamp(24px,3vw,38px)/1.05 "Instrument Sans";letter-spacing:-.025em;margin-top:6px;color:#fff}
+.uf-title b span{font:400 .6em "Hiragino Mincho ProN","Yu Mincho",serif;color:#8a857d;margin-left:.45em;letter-spacing:.05em}
+.uf-meta{color:#8a857d;white-space:nowrap}
+.uf-list{margin-top:clamp(32px,4vw,52px);border-top:1px solid rgba(255,255,255,.12)}
+.uf-row{display:grid;grid-template-columns:48px 1fr auto auto;align-items:center;gap:24px;width:100%;padding:18px 4px;margin:0;
+  border:0;border-bottom:1px solid rgba(255,255,255,.12);background:none;color:#ece9e4;font:inherit;text-align:left}
+.uf-row .n{color:#6f6a63}
+.uf-row .t{font:600 20px/1.2 "Instrument Sans";letter-spacing:-.015em}
+.uf-row .g{color:#8a857d;font-size:15px}
+.uf-row .jp{font:400 .72em "Hiragino Mincho ProN","Yu Mincho",serif;color:#6f6a63;margin-left:.6em;letter-spacing:.05em}
+.uf-row .s{display:flex;align-items:center;gap:10px;min-width:128px;justify-content:flex-end;letter-spacing:.08em;text-transform:uppercase}
+.uf-row.on{cursor:pointer;transition:background .3s}
+.uf-row.on .n,.uf-row.on .s{color:#ff5b22}
+.uf-row.on .s i{width:22px;height:22px;border-radius:50%;background:#ff5b22;display:grid;place-items:center;transition:transform .45s var(--spring)}
+.uf-row.on .s i::before{content:"";border-left:7px solid #0b0b0c;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.uf-row.on:hover{background:rgba(255,255,255,.04)}
+.uf-row.on:hover .s i{transform:scale(1.15)}
+.uf-row.soon{color:#5d5952}
+.uf-row.soon .t{color:#6f6a63;font-weight:500}
+.uf-row.soon .n,.uf-row.soon .g,.uf-row.soon .s{color:#4f4b45}
+.uf-cred{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:36px 0 0}
+.uf-cred div{margin:0}
+.uf-cred dt{color:#6f6a63;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.uf-cred dd{margin:0;color:#ece9e4;font-size:15px}
+.uf-note{margin:22px 0 0;color:#5d5952}
+@media (max-width:640px){.uf-head h2{font-size:52px}.uf-cap{flex-direction:column;align-items:flex-start;gap:8px}
+  .uf-row{grid-template-columns:36px 1fr auto;grid-template-areas:"n t s" "n g s";row-gap:2px;column-gap:14px}
+  .uf-row .n{grid-area:n}.uf-row .t{grid-area:t;font-size:18px}.uf-row .g{grid-area:g;font-size:13px}.uf-row .s{grid-area:s;min-width:0}
+  .uf-row .s{font-size:0;gap:0}.uf-row.soon .s{font-size:10px}
+  .uf-cred{grid-template-columns:1fr 1fr;row-gap:18px}}
 </style>
 </head>
 <body>
@@ -1028,6 +1098,7 @@ span.in-fixed{color:#9890a8}
   <nav id="pillNav" aria-label="Main">
     <a href="#home" data-s="home">Home</a>
     <a href="#work" data-s="work">Work</a>
+    <a href="#unfilmed" data-s="unfilmed">Un-Filmed</a>
     <a href="#about" data-s="about">About</a>
     <a href="#contact" data-s="contact">Contact</a>
   </nav>
@@ -1066,6 +1137,44 @@ span.in-fixed{color:#9890a8}
   <div class="fwin-dim" id="fwinDim" hidden></div>
   <div class="fwin" id="fwin" hidden data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="fwin-title"></div>
   <div class="genie" id="genie" hidden aria-hidden="true"></div>
+
+  <!-- UN-FILMED: realistic films rendered entirely in code (future films: a carousel moved only by left/right buttons) -->
+  <section class="uf" id="unfilmed" data-label="Un-Filmed" aria-labelledby="uf-h">
+    <div class="uf-head col">
+      <div>
+        <p class="uf-k mono rv">Series &middot; films rendered entirely in code</p>
+        <h2 id="uf-h" class="rv" style="--d:.06s">Un-<span class="serif">Filmed</span></h2>
+      </div>
+      <div class="uf-side rv" style="--d:.12s">
+        <a class="uf-xl" href="https://x.com/Noxoof" target="_blank" rel="noopener" aria-label="My X profile, @Noxoof"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L8.3 3.8H6.5l11.3 16.3Z"/></svg>X profile &nearr;</a>
+        <p class="uf-lede"><b>No camera. No footage. No Blender.</b> Every frame of these films is rendered from code with three.js, then graded to look like it was shot on real hardware.</p>
+      </div>
+    </div>
+    <div class="uf-vf rv" id="ufVf" style="--d:.1s">
+      <video id="ufTeaser" muted loop playsinline preload="none" poster="assets/unfilmed/lighthouse-poster.jpg"></video>
+      <img class="uf-thumb" src="assets/unfilmed/lighthouse-thumb.jpg" alt="" loading="lazy" decoding="async">
+      <button class="uf-play" id="ufPlay" aria-label="Play Tape 01, The Lighthouse, with sound"><span class="uf-pl"><i></i>Watch with sound</span></button>
+    </div>
+    <div class="col">
+      <div class="uf-list rv" style="--d:.15s" aria-label="Films in the series">
+        <button class="uf-row on" id="ufTape1" aria-label="Play 01, The Lighthouse">
+          <span class="n mono">01</span><span class="t">The Lighthouse<span class="jp">沖ノ瀬灯台</span></span><span class="g">Found-footage horror &middot; 0:51 &middot; 1080p60</span>
+          <span class="s mono"><i></i>Now showing</span>
+        </button>
+        <div class="uf-row soon" aria-label="02, next film, coming soon">
+          <span class="n mono">02</span><span class="t">Next film</span><span class="g">In production</span>
+          <span class="s mono">Coming soon</span>
+        </div>
+      </div>
+      <dl class="uf-cred rv">
+        <div><dt class="mono">Rendered in</dt><dd>three.js</dd></div>
+        <div><dt class="mono">Directed with</dt><dd>Claude</dd></div>
+        <div><dt class="mono">Voice &amp; SFX</dt><dd>ElevenLabs</dd></div>
+        <div><dt class="mono">Score</dt><dd>Composed in code</dd></div>
+      </dl>
+      <p class="uf-note mono rv">Shark model: Babylon.js Assets, CC BY 4.0</p>
+    </div>
+  </section>
 
   <!-- ABOUT -->
   <section class="sec col" id="about" data-label="About" aria-labelledby="about-h">
@@ -3174,6 +3283,45 @@ function swapRole() {
   old.classList.add('hide');
   requestAnimationFrame(() => requestAnimationFrame(() => nu.classList.remove('hide')));
   setTimeout(() => old.remove(), 400);
+}
+
+/* ---------- Un-Filmed (section script) ----------
+   Desktop: the silent teaser loops while the card is on screen; hover pauses it under the still thumbnail.
+   Touch: thumbnail + play button only, no autoplay. Play: the full film runs inline with sound and native controls;
+   the page keeps scrolling normally and the film pauses once scrolled off screen.
+   Future films: a carousel moved ONLY by left/right buttons (no swipe, so phone scrolling is never hijacked). */
+{
+  const vf = $('ufVf'), v = $('ufTeaser'), play = $('ufPlay');
+  const TEASER = 'assets/unfilmed/lighthouse-teaser.mp4', FILM = 'assets/unfilmed/the-lighthouse.mp4';
+  const canHover = matchMedia('(hover:hover)').matches;
+  let inView = false, playing = false;
+  const safePlay = () => { const p = v.play(); if (p) p.catch(() => {}); };
+  const teaserMode = () => {
+    playing = false; vf.classList.remove('playing');
+    v.controls = false; v.muted = true; v.loop = true;
+    if (canHover && !reduce) { if (!v.currentSrc.endsWith(TEASER)) { v.src = TEASER; } if (inView) { v.preload = 'auto'; safePlay(); } }
+    else { v.removeAttribute('src'); v.load(); }
+  };
+  const filmMode = () => {
+    playing = true; vf.classList.add('playing');
+    v.src = FILM; v.loop = false; v.muted = false; v.controls = true; v.preload = 'auto';
+    v.load(); safePlay(); v.focus({ preventScroll: true });
+  };
+  play.addEventListener('click', filmMode);
+  $('ufTape1').addEventListener('click', () => { if (!playing) filmMode(); vf.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
+  v.addEventListener('ended', () => { if (playing) teaserMode(); });
+  if (canHover) {
+    vf.addEventListener('mouseenter', () => { if (!playing) v.pause(); });
+    vf.addEventListener('mouseleave', () => { if (!playing && inView && !reduce) safePlay(); });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => {
+      inView = e.isIntersecting;
+      if (!inView) v.pause();
+      else if (!playing && canHover && !reduce && !vf.matches(':hover')) { if (!v.currentSrc) v.src = TEASER; v.preload = 'auto'; safePlay(); }
+    }), { threshold: 0.25 }).observe(vf);
+  }
+  teaserMode();
 }
 
 /* ---------- reveals ---------- */
