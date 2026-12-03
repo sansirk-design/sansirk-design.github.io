@@ -120,7 +120,7 @@ a{color:inherit}
 .stack .tag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);color:var(--dim);white-space:nowrap;transition:color .2s}
 .stack:hover .tag{color:var(--ink)}
 
-/* ---------- work: three folders ----------
+/* ---------- work: four folders ----------
    Each folder is drawn in CSS: a back panel with a tab, up to three "papers"
    (project covers) tucked inside, and a front flap. Hover tips the flap forward
    and fans the papers up out of it; on touch screens the papers rest half out
@@ -132,8 +132,9 @@ a{color:inherit}
 .work-head .mono{color:var(--dim)}
 .fold-hint{margin:14px auto 0;color:var(--dim)}
 .fold-hint b{color:var(--ink);font-weight:500}
-.folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,4vw,64px);max-width:1000px;
+.folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3.2vw,48px);max-width:1080px;
   padding:clamp(72px,11vh,130px) 0 clamp(29px,5.83vh,66px)}
+@media (max-width:900px){.folders{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(40px,7vw,64px)}}
 .fold{appearance:none;border:0;background:none;padding:10px 6px 6px;margin:0;font:inherit;color:inherit;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;gap:18px;border-radius:18px;-webkit-tap-highlight-color:transparent}
 .f-ico{position:relative;display:block;width:min(220px,100%);aspect-ratio:5/4;perspective:700px;
@@ -218,6 +219,9 @@ html.fw-open{overflow:hidden}
 .face{position:relative;display:flex;flex-direction:column;height:100%;border-radius:26px;padding:24px;background:var(--bgc);overflow:hidden}
 .face::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 45%,rgba(0,0,0,.16));pointer-events:none}
 .face .hd{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+/* long one-word titles (stackCaps) put their tags on a line of their own */
+.face .hd.stack{display:block}
+.face .hd.stack .caps{justify-content:flex-start;max-width:none;padding-top:0;margin-top:10px}
 .face .ttl{display:block;font:600 clamp(26px,2.3vw,33px)/1.02 "Instrument Sans";letter-spacing:-.035em}
 .face .caps{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:58%;padding-top:4px}
 .face .cap{font:500 10px/1 "JetBrains Mono";letter-spacing:.07em;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.2);white-space:nowrap}
@@ -1129,7 +1133,7 @@ span.in-fixed{color:#9890a8}
       <h2 id="work-h" class="rv">My <span class="serif">work</span></h2>
       <span class="mono rv" id="count"></span>
     </div>
-    <p class="fold-hint mono rv col" id="foldHint">Segregated into three folders</p>
+    <p class="fold-hint mono rv col" id="foldHint">Segregated into four folders</p>
     <div class="folders col" id="folders"></div>
   </section>
 
@@ -1342,6 +1346,13 @@ const PROJECTS = [
     caps: ["3D modelling"], cta: "View on ArtStation", category: "3D modelling", year: "Older work",
     color: "linear-gradient(160deg,#e0414b,#7a1019)", cover: FRAMER("a1QEHXjnqKsgjeRZ8Tb8uVdzxPY"),
     href: "https://www.artstation.com/smixy", external: true   // no page here: the card opens ArtStation
+  },
+  {
+    id: "daylines",
+    title: "Daylines", line: "Four Indian cities drawn in colour pencil, living through their day. Built in code with three.js.",
+    caps: ["Interactive 3D", "three.js"], stackCaps: true, cta: "Explore the cities", category: "Interactive 3D", year: "2026",
+    color: "linear-gradient(160deg,#e9a35c,#5b3a6e)", cover: "assets/daylines/card.jpg", art: "dark",
+    href: "https://daylines.github.io/", external: true   // no page here: the card opens the live site
   }
 ];
 
@@ -1354,9 +1365,10 @@ const PROJECTS = [
    tint:   [back panel, front flap top, front flap bottom]
 ===================================================================== */
 const FOLDERS = [
-  { id: "product", name: "Product Design & UX", tint: ["#5d7cc4", "#8fa9e0", "#7b97d6"], items: ["tuck", { alias: "inayra" }, "divine", "nook", "aranyo", "cue"] },
+  { id: "product", name: "Product Design & UX", tint: ["#5d7cc4", "#8fa9e0", "#7b97d6"], items: ["tuck", { alias: "inayra" }, "nook", "aranyo", "cue"] },
   { id: "graphic", name: "Graphic Design", tint: ["#e5602c", "#ff9466", "#f57a45"], items: ["adverts", "persona", "moto"] },
-  { id: "games", name: "Game & 3D Art", tint: ["#6c4fa6", "#9d84cf", "#8869c0"], items: ["inayra", { alias: "divine" }, "worlds", "models"] }
+  { id: "games", name: "Game & 3D Art", tint: ["#6c4fa6", "#9d84cf", "#8869c0"], items: ["inayra", "worlds", "models"] },
+  { id: "ai", name: "AI Explorations", tint: ["#2f9e8f", "#6cc9bb", "#48b3a4"], items: ["divine", "daylines"] }
 ];
 const byId = id => PROJECTS.find(p => p.id === id);
 /* #case-<id> links: old links to the single Posters page land on Persona */
@@ -1385,7 +1397,7 @@ const hoverable = matchMedia('(hover: hover)').matches;
 const cardHTML = (p, alias) => `
   <button class="card" data-id="${p.id}" style="--bgc:${p.color}" aria-label="${esc(p.title)}. ${esc(p.cta)}${p.external ? ' (opens in a new tab)' : ''}">
     <span class="face${p.art ? ' art' : ''}${p.art === 'dark' ? ' dark' : ''}">
-      <span class="hd"><span class="ttl">${esc(p.title)}</span><span class="caps">${p.caps.map(c => `<span class="cap">${esc(c.toUpperCase())}</span>`).join('')}</span></span>
+      <span class="hd${p.stackCaps ? ' stack' : ''}"><span class="ttl">${esc(p.title)}</span><span class="caps">${p.caps.map(c => `<span class="cap">${esc(c.toUpperCase())}</span>`).join('')}</span></span>
       <span class="desc">${esc(p.line)}</span>
       <span class="cov" aria-hidden="true">${coverImg(p, true)}</span>
       <span class="meta">${esc(p.cta)}<i aria-hidden="true">${p.external ? '&nearr;' : '&rarr;'}</i></span>
