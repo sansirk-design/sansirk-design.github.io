@@ -753,7 +753,7 @@ img.adp{height:auto}
 .in-cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
 .in-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,18,.92) 0%,rgba(11,7,18,.6) 42%,rgba(11,7,18,0) 75%),linear-gradient(0deg,#0b0712 0%,rgba(11,7,18,0) 38%)}
 .in-cover .col{position:relative;z-index:1;width:min(1600px,calc(100vw - 40px));margin:0 auto}
-@media (min-width:901px){.in-cover .col{padding-left:196px}}
+@media (min-width:1101px){.in-cover .col{padding-left:196px}}
 .in-cover .kick{opacity:.9;margin:0 0 16px;color:#ffb4ee}
 .in-title{margin:0;font:700 clamp(64px,10vw,150px)/.9 "Rajdhani","Instrument Sans",sans-serif;letter-spacing:.06em;text-shadow:-3px 0 rgba(255,79,216,.55),3px 0 rgba(79,232,255,.45)}
 .in-title span{display:block;font-size:.28em;letter-spacing:.12em;margin-top:10px;color:#ffb4ee;text-shadow:none}
@@ -1020,12 +1020,12 @@ span.in-fixed{color:#9890a8}
 .in-cta{background:linear-gradient(120deg,#3a0b38,#160a26)!important;border-color:rgba(255,79,216,.3)!important;box-shadow:none!important}
 .in-cta h3{color:#fff!important}
 @media (max-width:1100px){
+  .in-page .cs{grid-template-columns:minmax(0,1fr);gap:0}   /* same width as .cs-nav hiding */
   .in-foes{grid-template-columns:1fr}
   .in-boss{grid-template-columns:1fr}
   .in-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:900px){
-  .in-page .cs{grid-template-columns:minmax(0,1fr);gap:0}
   .in-hero-char,.in-two,.in-type,.in-space,.in-space:nth-of-type(even),.in-ui-shots,.in-boss-ui,.in-key-tall,.in-key-text{grid-template-columns:1fr}
   .in-space:nth-of-type(even) .in-space-vid{order:0}
   .in-decisions,.in-three,.in-who,.in-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3036,7 +3036,7 @@ function inayraPage(p) {
       ${INAYRA_FILM_ON ? `<section class="cs-sec" id="cs-in-film">
         ${head(++sec, 'Film', 'One night on the Maglev Line.', 'A two-minute film set in the world of the game. Ekva fights his way along a moving train, falls, and is told to get up.')}
         <div class="in-game in-film cs-rv">
-          <img class="in-game-poster" src="${src('film/poster.jpg')}" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <img class="in-game-poster" src="${src('film/thumbnail.jpg')}" width="1280" height="720" alt="" loading="lazy" decoding="async">
           <button class="in-film-play" data-film aria-label="Watch the film, 1 minute 52, with sound"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7.5v25a2 2 0 0 0 3 1.7l20-12.5a2 2 0 0 0 0-3.4L15 5.8a2 2 0 0 0-3 1.7z" fill="currentColor"/></svg></i></button>
         </div>
         <div class="in-film-stills cs-rv">
