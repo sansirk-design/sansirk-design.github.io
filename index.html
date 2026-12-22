@@ -797,10 +797,15 @@ img.adp{height:auto}
 }
 .chip.in-watch{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff;font-weight:600}
 .chip.in-watch:hover{border-color:#fff}
-.in-film-icon{width:44px;height:44px;filter:drop-shadow(0 0 12px rgba(255,79,216,.6))}
-.in-film .in-game-poster{filter:brightness(.8)}
-.in-film .in-playtest{margin:0 auto;inset:auto 0 5%;padding:20px 40px;font-size:28px;gap:9px}
-@media (max-width:640px){.in-film .in-playtest{padding:10px 22px;font-size:18px;gap:6px;border-radius:16px}.in-film .in-film-icon{width:22px;height:22px}.in-film .in-playtest em{font-size:9px}}
+.in-film .in-game-poster{filter:none}
+/* the whole poster is the button; the play mark sits in the dark of Ekva's hood */
+.in-film-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:inherit}
+.in-film-play i{position:absolute;left:48.6%;top:51.5%;width:clamp(40px,7.4%,84px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:#ff4fd8;color:#16061a;box-shadow:0 0 46px rgba(255,79,216,.6);transition:transform .35s var(--spring),box-shadow .3s}
+.in-film-play:hover i{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 70px rgba(255,79,216,.85)}
+.in-film-play:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+.in-film-play svg{width:46%;height:46%}
+.in-film-made{display:flex;align-items:center;gap:14px;margin:26px 0 0!important;font:500 11px/1.5 "JetBrains Mono";letter-spacing:.09em;text-transform:uppercase;color:#a79fb5!important}
+.in-film-made::before{content:"";flex:none;width:28px;height:1px;background:#ff4fd8}
 .in-film-note{position:absolute;inset:24px 0 auto;text-align:center;margin:0;color:#fff!important}
 .in-film-stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .in-film-stills figure{margin:0}
@@ -3031,14 +3036,15 @@ function inayraPage(p) {
       ${INAYRA_FILM_ON ? `<section class="cs-sec" id="cs-in-film">
         ${head(++sec, 'Film', 'One night on the Maglev Line.', 'A two-minute film set in the world of the game. Ekva fights his way along a moving train, falls, and is told to get up.')}
         <div class="in-game in-film cs-rv">
-          <img class="in-game-poster" src="${src('film/poster.jpg')}" width="1600" height="904" alt="" loading="lazy" decoding="async">
-          <button class="in-playtest" data-film><svg class="in-film-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7.5v25a2 2 0 0 0 3 1.7l20-12.5a2 2 0 0 0 0-3.4L15 5.8a2 2 0 0 0-3 1.7z" fill="#ff4fd8"/></svg>Watch<em>1:52 · WITH SOUND</em></button>
+          <img class="in-game-poster" src="${src('film/poster.jpg')}" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <button class="in-film-play" data-film aria-label="Watch the film, 1 minute 52, with sound"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7.5v25a2 2 0 0 0 3 1.7l20-12.5a2 2 0 0 0 0-3.4L15 5.8a2 2 0 0 0-3 1.7z" fill="currentColor"/></svg></i></button>
         </div>
         <div class="in-film-stills cs-rv">
           <figure>${zoom('film/getup.jpg', 1600, 904, 'Black and white: a woman in white reaches down in the rain. Subtitle: Get up... Ekva.', '“Get up... Ekva.”')}<figcaption>“Get up... Ekva.” The death screen in the game says it too.</figcaption></figure>
           <figure>${zoom('film/cut.jpg', 1600, 904, 'Ekva crouched in silhouette on the train roof against a wall of orange fire', 'The last cut')}<figcaption>The last cut, held as a silhouette.</figcaption></figure>
           <figure>${zoom('film/decimal.jpg', 1600, 904, 'Decimal standing on the nose of a second train in front of a red moon', 'Decimal')}<figcaption>Decimal, waiting on the next train.</figcaption></figure>
         </div>
+        <p class="in-film-made cs-rv">Made in Claude &amp; Higgsfield Anime Studio</p>
       </section>` : ''}
 
       <section class="cs-sec" id="cs-in-play">
